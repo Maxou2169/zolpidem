@@ -12,7 +12,7 @@ import { AgnosticEncryptedPayload, AgnosticPayload } from "./payload.model";
 import { AgnosticPayloadSerializer } from "./payload.serializer";
 
 
-class CommunicationAggregator {
+export class CommunicationAggregator {
     private static DEFAULT_TTL = 25;
 
     private senders : Communicator[] = [];
