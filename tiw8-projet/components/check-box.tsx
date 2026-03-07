@@ -1,6 +1,7 @@
 import Check from "@/assets/images/check.svg";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { SquircleView } from "react-native-figma-squircle";
 
 type CheckBoxProps = Readonly<{
   label: string;
@@ -21,7 +22,7 @@ export default function CheckBox({
     onValueChange?.(newValue);
   }
 
-  const size = 20;
+  const size = 24;
   const translation = 2;
   const borderRadius = 5;
   const checkSize = 16;
@@ -29,7 +30,12 @@ export default function CheckBox({
   return (
     <Pressable
       onPress={toggle}
-      style={{ flexDirection: "row", paddingVertical: 7, alignItems: "center", gap: 10}}
+      style={{
+        flexDirection: "row",
+        paddingVertical: 7,
+        alignItems: "center",
+        gap: 10,
+      }}
     >
       <View
         style={{
@@ -40,29 +46,38 @@ export default function CheckBox({
       >
         {/* Shadow layer, only visible when unchecked */}
         {!checked && (
-          <View
+          <SquircleView
             style={{
               position: "absolute",
               top: 0,
               left: 0,
               width: size,
               height: size,
-              borderRadius: borderRadius,
-              backgroundColor: "black",
-              transform: [{ translateX: translation }, { translateY: translation }],
+              transform: [
+                { translateX: translation },
+                { translateY: translation },
+              ],
+            }}
+            squircleParams={{
+              cornerSmoothing: 1,
+              cornerRadius: borderRadius,
+              fillColor: "black",
             }}
           />
         )}
 
         {/* Checkbox */}
-        <View
+        <SquircleView
           style={{
             width: size,
             height: size,
-            borderWidth: 2,
-            borderColor: "black",
-            borderRadius: borderRadius,
-            backgroundColor: checked ? "#F9F5EF" : "#D9D2C3",
+          }}
+          squircleParams={{
+            cornerSmoothing: 1,
+            cornerRadius: borderRadius,
+            fillColor: checked ? "#F9F5EF" : "#D9D2C3",
+            strokeWidth: 2,
+            strokeColor: "black",
           }}
         />
 
