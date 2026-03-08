@@ -1,14 +1,18 @@
 import CheckBox from "@/components/check-box";
 import PageHeader from "@/components/page-header";
-import { ScrollView, View } from "react-native";
+import { Colors } from "@/constants/theme";
+import { ScrollView, useColorScheme, View } from "react-native";
 
 export default function MyList() {
+  const colorScheme = useColorScheme() ?? "light";
+  const backgroundColor = Colors[colorScheme].background;
+  
   return (
     <View
       style={{
         flex: 1,
         padding: 25,
-        backgroundColor: "white",
+        backgroundColor: backgroundColor,
       }}
     >
       <PageHeader title="My List" showBack />

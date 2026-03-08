@@ -1,6 +1,7 @@
 import Check from "@/assets/images/check.svg";
+import { Colors, TextStyles } from "@/constants/theme";
 import React, { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, View, useColorScheme } from "react-native";
 import { SquircleView } from "react-native-figma-squircle";
 
 type CheckBoxProps = Readonly<{
@@ -22,8 +23,10 @@ export default function CheckBox({
     onValueChange?.(newValue);
   }
 
-  const size = 24;
-  const translation = 2;
+  const colorScheme = useColorScheme() ?? "light";
+  const textColor = Colors[colorScheme].text;
+  const size = 22;
+  const translation = 1.5;
   const borderRadius = 5;
   const checkSize = 16;
 
@@ -61,7 +64,7 @@ export default function CheckBox({
             squircleParams={{
               cornerSmoothing: 1,
               cornerRadius: borderRadius,
-              fillColor: "black",
+              fillColor: textColor,
             }}
           />
         )}
@@ -77,7 +80,7 @@ export default function CheckBox({
             cornerRadius: borderRadius,
             fillColor: checked ? "#F9F5EF" : "#D9D2C3",
             strokeWidth: 2,
-            strokeColor: "black",
+            strokeColor: textColor,
           }}
         />
 
@@ -86,6 +89,7 @@ export default function CheckBox({
           <Check
             width={checkSize}
             height={checkSize}
+            color={textColor}
             style={{
               position: "absolute",
               top: "50%",
@@ -100,10 +104,15 @@ export default function CheckBox({
       </View>
 
       <Text
-        style={{
-          textDecorationLine: checked ? "line-through" : "none",
-          fontSize: checkSize,
-        }}
+        style={[
+          TextStyles.body,
+          {
+            textDecorationLine: checked ? "line-through" : "none",
+            fontSize: checkSize,
+            color: textColor,
+            fontWeight: "400",
+          },
+        ]}
       >
         {label}
       </Text>

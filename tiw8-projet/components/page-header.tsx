@@ -1,6 +1,7 @@
 import Chevron from "@/assets/images/chevron.svg"; // path relative to file
+import { Colors, TextStyles } from "@/constants/theme";
 import { useRouter } from "expo-router";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, useColorScheme, View } from "react-native";
 
 type PageHeaderProps = Readonly<{
   title: string;
@@ -9,6 +10,8 @@ type PageHeaderProps = Readonly<{
 
 export default function PageHeader({ title, showBack }: PageHeaderProps) {
   const router = useRouter();
+  const colorScheme = useColorScheme() ?? "light";
+  const textColor = Colors[colorScheme].text;
 
   return (
     <View
@@ -16,21 +19,23 @@ export default function PageHeader({ title, showBack }: PageHeaderProps) {
         marginTop: 10,
         height: 60,
         flexDirection: "row",
-        alignItems: "center"
+        alignItems: "center",
+        gap: 7,
       }}
     >
       {showBack && (
         <Pressable onPress={() => router.back()}>
-          <Chevron width={27} height={27} />
+          <Chevron width={27} height={27} color={textColor} />
         </Pressable>
       )}
 
       <Text
-        style={{
-          fontSize: 24,
-          fontWeight: "800",
-          marginLeft: showBack ? 7 : 0,
-        }}
+        style={[
+          TextStyles.title2,
+          {
+            color: textColor,
+          },
+        ]}
       >
         {title}
       </Text>
