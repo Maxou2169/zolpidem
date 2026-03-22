@@ -1,6 +1,8 @@
+import { useSessionStore } from "@/stores/useSessionStore";
 import { Text, View } from "react-native";
 
 export default function MyList() {
+  const { sessionStore, clearSessionStore } = useSessionStore();
   return (
     <View
       style={{
@@ -9,7 +11,7 @@ export default function MyList() {
         alignItems: "center",
       }}
     >
-      <Text>My List</Text>
+      <Text>My List ({sessionStore?.name})</Text>
     </View>
   );
 }
