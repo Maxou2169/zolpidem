@@ -2,11 +2,14 @@ import CheckBox from "@/components/check-box";
 import PageHeader from "@/components/page-header";
 import { Colors } from "@/constants/theme";
 import { ScrollView, useColorScheme, View } from "react-native";
+import { useSessionStore } from "@/stores/useSessionStore";
 
 export default function MyList() {
   const colorScheme = useColorScheme() ?? "light";
   const backgroundColor = Colors[colorScheme].background;
-  
+
+  const { sessionStore, clearSessionStore } = useSessionStore();
+
   return (
     <View
       style={{
@@ -15,7 +18,7 @@ export default function MyList() {
         backgroundColor: backgroundColor,
       }}
     >
-      <PageHeader title="My List" showBack />
+      <PageHeader title={`My List ${sessionStore?.name}`} showBack />
       <ScrollView>
         {Array.from({ length: 150 }).map((_, index) => (
           <CheckBox
