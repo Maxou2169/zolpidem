@@ -1,5 +1,7 @@
+import { Colors, TextStyles } from "@/constants/theme";
 import React, { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, useColorScheme } from "react-native";
+import { SquircleView } from "react-native-figma-squircle";
 
 interface ButtonProps {
   label: string;
@@ -13,44 +15,61 @@ export default function CustomButton({
   variant = "primary",
   disabled = false,
   onClick,
-}: ButtonProps) {
+}: Readonly<ButtonProps>) {
+  const colorScheme = useColorScheme() ?? "light";
+  const backgroundColor = Colors[colorScheme].background;
+  const textColor = Colors[colorScheme].text;
+  const textDisabled = Colors[colorScheme].textDisabled;
+  const primary = Colors[colorScheme].primary;
+
+  const borderRadius = 10;
+
   const [active, setActive] = useState(false);
 
   const isPrimary = variant === "primary";
 
   return (
-    <View style={styles.container}>
-      {isPrimary && (
-        <View
-          style={[
-            styles.shadow,
-            disabled && styles.shadowDisabled,
-          ]}
+    <Pressable
+      disabled={disabled}
+      onPressIn={() => setActive(true)}
+      onPressOut={() => setActive(false)}
+      onPress={onClick}
+      style={styles.container}
+    >
+      {isPrimary && !disabled && (
+        <SquircleView
+          style={styles.shadow}
+          squircleParams={{
+            cornerSmoothing: 1,
+            cornerRadius: borderRadius,
+            fillColor: textColor,
+          }}
         />
       )}
-      <Pressable
-        disabled={disabled}
-        onPressIn={() => setActive(true)}
-        onPressOut={() => setActive(false)}
-        onPress={onClick}
+      <SquircleView
         style={[
           styles.button,
-          isPrimary && styles.buttonPrimary,
-          !isPrimary && styles.buttonGhost,
-          active && !disabled && styles.buttonActive,
+          !active && !disabled && styles.buttonInactive,
           disabled && styles.buttonDisabled,
         ]}
+        squircleParams={{
+          cornerSmoothing: 1,
+          cornerRadius: borderRadius,
+          fillColor: isPrimary ? primary : backgroundColor,
+          strokeWidth: 2,
+          strokeColor: textColor,
+        }}
       >
         <Text
           style={[
-            styles.buttonText,
-            disabled && styles.buttonTextDisabled,
+            TextStyles.large,
+            { color: disabled ? textDisabled : textColor },
           ]}
         >
           {label}
         </Text>
-      </Pressable>
-    </View>
+      </SquircleView>
+    </Pressable>
   );
 }
 
@@ -62,12 +81,10 @@ const styles = StyleSheet.create({
   },
   shadow: {
     position: "absolute",
-    top: 6,
-    left: 6,
-    right: -2,
-    bottom: -4,
-    borderRadius: 14,
-    backgroundColor: "#2c1a00",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
   shadowDisabled: {
     opacity: 0.3,
@@ -76,30 +93,13 @@ const styles = StyleSheet.create({
     position: "relative",
     width: "100%",
     height: 54,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: "#2c1a00",
     justifyContent: "center",
     alignItems: "center",
   },
-  buttonPrimary: {
-    backgroundColor: "#e8a020",
-  },
-  buttonGhost: {
-    backgroundColor: "transparent",
-  },
-  buttonActive: {
-    transform: [{ translateX: 3 }, { translateY: 3 }],
+  buttonInactive: {
+    transform: [{ translateX: -4 }, { translateY: -6 }],
   },
   buttonDisabled: {
     opacity: 0.45,
-  },
-  buttonText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: "#2c1a00",
-  },
-  buttonTextDisabled: {
-    opacity: 0.8,
   },
 });

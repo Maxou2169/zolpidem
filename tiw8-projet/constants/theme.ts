@@ -5,7 +5,9 @@ const tintColorDark = "white";
 
 export const Colors = {
   light: {
+    primary: "#EBB13A",
     text: "#3A260B",
+    textDisabled: "97866E",
     background: "white",
     tint: tintColorLight,
     icon: '#687076',
@@ -13,7 +15,9 @@ export const Colors = {
     tabIconSelected: tintColorLight,
   },
   dark: {
+    primary: "#EBB13A",
     text: "#F9F5EF",
+    textDisabled: "97866E",
     background: '#1A1105',
     tint: tintColorDark,
     icon: '#9BA1A6',
@@ -74,6 +78,12 @@ export const TextStyles = {
   body: {
     fontFamily: Fonts?.sans,
     fontSize: 18,
+    lineHeight: 24,
+  },
+
+  small: {
+    fontFamily: Fonts?.sans,
+    fontSize: 14,
     lineHeight: 24,
   },
 };
