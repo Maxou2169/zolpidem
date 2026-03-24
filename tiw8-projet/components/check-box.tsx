@@ -1,7 +1,7 @@
 import Check from "@/assets/images/check.svg";
 import { Colors, TextStyles } from "@/constants/theme";
 import React, { useState } from "react";
-import { Pressable, Text, View, useColorScheme } from "react-native";
+import { Pressable, TextInput, View, useColorScheme } from "react-native";
 import { SquircleView } from "react-native-figma-squircle";
 
 type CheckBoxProps = Readonly<{
@@ -25,88 +25,90 @@ export default function CheckBox({
 
   const colorScheme = useColorScheme() ?? "light";
   const textColor = Colors[colorScheme].text;
-  const size = 22;
+  const size = 24;
   const translation = 1.5;
   const borderRadius = 5;
   const checkSize = 16;
 
   return (
-    <Pressable
-      onPress={toggle}
+    <View
       style={{
         flexDirection: "row",
-        paddingVertical: 7,
         alignItems: "center",
         gap: 10,
-      }}
-    >
-      <View
-        style={{
-          width: size,
-          height: size,
-          position: "relative",
-        }}
+      }}>
+      <Pressable
+        onPress={toggle}
       >
-        {/* Shadow layer, only visible when unchecked */}
-        {!checked && (
+        <View
+          style={{
+            width: size,
+            height: size,
+            position: "relative",
+          }}
+        >
+          {/* Shadow layer, only visible when unchecked */}
+          {!checked && (
+            <SquircleView
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: size,
+                height: size,
+                transform: [
+                  { translateX: translation },
+                  { translateY: translation },
+                ],
+              }}
+              squircleParams={{
+                cornerSmoothing: 1,
+                cornerRadius: borderRadius,
+                fillColor: textColor,
+              }}
+            />
+          )}
+
+          {/* Checkbox */}
           <SquircleView
             style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
               width: size,
               height: size,
-              transform: [
-                { translateX: translation },
-                { translateY: translation },
-              ],
             }}
             squircleParams={{
               cornerSmoothing: 1,
               cornerRadius: borderRadius,
-              fillColor: textColor,
+              fillColor: checked ? "#F9F5EF" : "#D9D2C3",
+              strokeWidth: 2,
+              strokeColor: textColor,
             }}
           />
-        )}
 
-        {/* Checkbox */}
-        <SquircleView
-          style={{
-            width: size,
-            height: size,
-          }}
-          squircleParams={{
-            cornerSmoothing: 1,
-            cornerRadius: borderRadius,
-            fillColor: checked ? "#F9F5EF" : "#D9D2C3",
-            strokeWidth: 2,
-            strokeColor: textColor,
-          }}
-        />
+          {/* Check icon */}
+          {checked && (
+            <Check
+              width={checkSize}
+              height={checkSize}
+              color={textColor}
+              style={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: [
+                  { translateX: -(checkSize / 2) },
+                  { translateY: -(checkSize / 2) },
+                ],
+              }}
+            />
+          )}
+        </View>
+      </Pressable>
 
-        {/* Check icon */}
-        {checked && (
-          <Check
-            width={checkSize}
-            height={checkSize}
-            color={textColor}
-            style={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: [
-                { translateX: -(checkSize / 2) },
-                { translateY: -(checkSize / 2) },
-              ],
-            }}
-          />
-        )}
-      </View>
-
-      <Text
+      <TextInput
         style={[
           TextStyles.body,
           {
+            width: "100%",
             textDecorationLine: checked ? "line-through" : "none",
             fontSize: checkSize,
             color: textColor,
@@ -115,7 +117,7 @@ export default function CheckBox({
         ]}
       >
         {label}
-      </Text>
-    </Pressable>
+      </TextInput>
+    </View>
   );
 }

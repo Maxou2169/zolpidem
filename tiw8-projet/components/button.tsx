@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   buttonInactive: {
-    transform: [{ translateX: -4 }, { translateY: -6 }],
+    transform: [{ translateX: -6 }, { translateY: -6 }],
   },
   buttonDisabled: {
     opacity: 0.45,
