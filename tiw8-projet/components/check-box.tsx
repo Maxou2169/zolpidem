@@ -5,15 +5,18 @@ import { Pressable, TextInput, View, useColorScheme } from "react-native";
 import { SquircleView } from "react-native-figma-squircle";
 
 type CheckBoxProps = Readonly<{
+  id: string;
   label: string;
   initialValue?: boolean;
   onValueChange?: (value: boolean) => void;
+  onLabelChange?: (label: string) => void;
 }>;
 
 export default function CheckBox({
   label,
   initialValue = false,
   onValueChange,
+  onLabelChange,
 }: CheckBoxProps) {
   const [checked, setChecked] = useState(initialValue);
 
@@ -36,10 +39,9 @@ export default function CheckBox({
         flexDirection: "row",
         alignItems: "center",
         gap: 10,
-      }}>
-      <Pressable
-        onPress={toggle}
-      >
+      }}
+    >
+      <Pressable onPress={toggle}>
         <View
           style={{
             width: size,
@@ -115,9 +117,9 @@ export default function CheckBox({
             fontWeight: "400",
           },
         ]}
-      >
-        {label}
-      </TextInput>
+        value={label}
+        onChangeText={onLabelChange}
+      />
     </View>
   );
 }
