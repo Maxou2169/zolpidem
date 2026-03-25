@@ -12,7 +12,9 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.maxenceexpo.tiw8projet",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSBluetoothAlwaysUsageDescription": "We use Bluetooth to communicate with nearby devices.",
+        "NSBluetoothPeripheralUsageDescription": "We use Bluetooth to be discovered by nearby devices."
       }
     },
     "android": {
@@ -23,7 +25,17 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "package": "com.maxenceexpo.tiw8projet"
     },
     "web": {
       "output": "static",
