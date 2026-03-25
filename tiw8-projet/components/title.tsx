@@ -1,13 +1,20 @@
+import { Colors, Fonts } from "@/constants/theme";
 import React from "react";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, useColorScheme } from "react-native";
 
 type TitleProps = {
     text: string;
   };
 
-  export default function Title({ text }: TitleProps) {
+  export default function Title({ text }: Readonly<TitleProps>) {
+    const colorScheme = useColorScheme() ?? "light";
+    const textColor = Colors[colorScheme].text;
+    
     return (
-      <Text style={styles.title}>
+      <Text style={[
+        {color: textColor},
+        styles.title]
+        }>
         {text}
       </Text>
     );
@@ -15,11 +22,9 @@ type TitleProps = {
 
 const styles = StyleSheet.create({
   title: {
-    fontSize: 36,
-    fontWeight: "700",
-    fontStyle: "italic",
-    color: "#2c1a00",
-    marginBottom: 56,
+    fontFamily: Fonts?.semiBold,
+    fontSize: 42,
+    marginBottom: 75,
     letterSpacing: -0.3,
   },
 });

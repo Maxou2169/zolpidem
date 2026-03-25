@@ -1,12 +1,18 @@
 import CustomButton from "@/components/button";
 import CustomInput from "@/components/input";
 import Title from "@/components/title";
+import { Colors } from "@/constants/theme";
 import { useSessionStore } from "@/stores/useSessionStore";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { View } from "react-native";
+import { useColorScheme, View } from "react-native";
 
 export default function Index() {
+
+  const colorScheme = useColorScheme() ?? "light";
+  const backgroundColor = Colors[colorScheme].background;
+
+
   const [session, setSession] = useState("");
   const { setSessionStore } = useSessionStore();
   const router = useRouter();
@@ -23,6 +29,7 @@ export default function Index() {
         justifyContent: "center",
         alignItems: "center",
         paddingHorizontal: 24,
+        backgroundColor: backgroundColor
       }}
     >
       <Title text="zolpidem" />
