@@ -1,4 +1,4 @@
-import { ShoppingItem, ShoppingListStore } from "@/models/shoppingItem";
+import { ShoppingItem, ShoppingListStoreWithYjs } from "@/models/shoppingItem";
 import { WebsocketProvider } from "y-websocket";
 import * as Y from "yjs";
 import { create } from "zustand";
@@ -16,33 +16,17 @@ const initialItems: ShoppingItem[] = [
   { id: "10", label: "Café", checked: true },
 ];
 
-interface ShoppingListStoreWithYjs extends ShoppingListStore {
-  connect: (sessionName: string) => void;
-  disconnect: () => void;
-  _ydoc: Y.Doc | null;
-  _provider: WebsocketProvider | null;
-}
-
 export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) => ({
   items: [],
   _ydoc: null,
   _provider: null,
-
-  // ─── Yjs ──────────────────────────────────────────────────────────────────
+  _observer: null,
 
   connect: (sessionName: string) => {
-    //get().disconnect();
     console.log("[Yjs] connect →", sessionName);
 
     const ydoc = new Y.Doc();
     const yItems = ydoc.getArray<ShoppingItem>("items");
-
-    const provider = new WebsocketProvider(
-      "ws://10.42.136.234:1234",
-      sessionName,
-      ydoc,
-      { WebSocketPolyfill: WebSocket }
-    );
     
     let initialized = false;
     
@@ -54,26 +38,38 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
       }
       set({ items: yItems.toArray() });
     };
-    
-    provider.on("sync", (isSynced: boolean) => {
+
+    const onSynch = (isSynced: boolean) => {
       console.log("[Yjs] sync →", isSynced, "| yItems.length =", yItems.length);
-      if (isSynced) initLocal(); // 👈 init seulement après sync serveur
-    });
+      if (isSynced) initLocal();
+    }
+
+    const provider = new WebsocketProvider(
+      "ws://192.168.1.46:1234",
+      sessionName,
+      ydoc,
+      { WebSocketPolyfill: WebSocket }
+    );
+    
+    provider.on("sync", onSynch);
     
     // Fallback si le serveur ne répond pas
     setTimeout(initLocal, 2000);
 
-    yItems.observe(() => {
-      console.log("[Yjs] observe →", yItems.toArray().length, "items");
-      yItems.forEach((item: ShoppingItem) => console.log(" - ", item.checked, item.label));
+    const observer = () => {
       set({ items: yItems.toArray() });
-    });
+    };
+    yItems.observe(observer);
 
-    set({ _ydoc: ydoc, _provider: provider });
+    set({ _ydoc: ydoc, _provider: provider, _observer: observer });
   },
 
   disconnect: () => {
-    const { _ydoc } = get();
+    const { _ydoc, _observer } = get();
+    if (_ydoc && _observer) {
+      const yItems = _ydoc.getArray<ShoppingItem>("items");
+      yItems.unobserve(_observer);
+    }
     _ydoc?.destroy();
     set({ _ydoc: null, _provider: null, items: [] });
   },

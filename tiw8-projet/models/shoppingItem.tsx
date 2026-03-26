@@ -1,3 +1,7 @@
+import { WebsocketProvider } from "y-websocket";
+import * as Y from "yjs";
+
+
 export interface ShoppingItem {
     id: string;
     label: string;
@@ -11,3 +15,11 @@ export interface ShoppingListStore {
     updateLabel: (id: string, label: string) => void;
     clearList: () => void;
 }
+
+export interface ShoppingListStoreWithYjs extends ShoppingListStore {
+    connect: (sessionName: string) => void;
+    disconnect: () => void;
+    _ydoc: Y.Doc | null;
+    _provider: WebsocketProvider | null;
+    _observer: (() => void) | null;
+  }
