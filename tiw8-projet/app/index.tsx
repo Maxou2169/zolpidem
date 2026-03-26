@@ -3,11 +3,14 @@ import CustomInput from "@/components/input";
 import Title from "@/components/title";
 import { Colors } from "@/constants/theme";
 import { useSessionStore } from "@/stores/useSessionStore";
+import { useShoppingListStore } from "@/stores/useShoppingListStore";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useColorScheme, View } from "react-native";
 
 export default function Index() {
+
+  const connect = useShoppingListStore((s) => s.connect);
 
   const colorScheme = useColorScheme() ?? "light";
   const backgroundColor = Colors[colorScheme].background;
@@ -19,6 +22,7 @@ export default function Index() {
 
   const handleEnter = () => {
     setSessionStore(session);
+    connect(session.trim());
     router.push("/mylist");
   };
 

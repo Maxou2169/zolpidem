@@ -1,5 +1,6 @@
 import Chevron from "@/assets/images/chevron.svg"; // path relative to file
 import { Colors, TextStyles } from "@/constants/theme";
+import { useShoppingListStore } from "@/stores/useShoppingListStore";
 import { useRouter } from "expo-router";
 import { Pressable, Text, useColorScheme, View } from "react-native";
 
@@ -13,6 +14,8 @@ export default function PageHeader({ title, showBack }: PageHeaderProps) {
   const colorScheme = useColorScheme() ?? "light";
   const textColor = Colors[colorScheme].text;
 
+  const disconnect = useShoppingListStore((s) => s.disconnect);
+
   return (
     <View
       style={{
@@ -24,7 +27,7 @@ export default function PageHeader({ title, showBack }: PageHeaderProps) {
       }}
     >
       {showBack && (
-        <Pressable onPress={() => router.back()}>
+        <Pressable onPress={() => {router.back(), disconnect();}}>
           <Chevron width={27} height={27} color={textColor} />
         </Pressable>
       )}

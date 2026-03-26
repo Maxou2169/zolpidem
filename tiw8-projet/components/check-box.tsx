@@ -7,22 +7,20 @@ import { SquircleView } from "react-native-figma-squircle";
 type CheckBoxProps = Readonly<{
   id: string;
   label: string;
-  initialValue?: boolean;
+  checked?: boolean;
   onValueChange?: (value: boolean) => void;
   onLabelChange?: (label: string) => void;
 }>;
 
 export default function CheckBox({
   label,
-  initialValue = false,
+  checked = false,
   onValueChange,
   onLabelChange,
 }: CheckBoxProps) {
-  const [checked, setChecked] = useState(initialValue);
 
   function toggle() {
     const newValue = !checked;
-    setChecked(newValue);
     onValueChange?.(newValue);
   }
 
