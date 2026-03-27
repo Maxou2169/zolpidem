@@ -1,25 +1,24 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import { Platform } from 'react-native';
 
 const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorDark = "white";
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    primary: "#EBB13A",
+    text: "#3A260B",
+    textDisabled: "97866E",
+    background: "white",
     tint: tintColorLight,
     icon: '#687076',
     tabIconDefault: '#687076',
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
+    primary: "#EBB13A",
+    text: "#F9F5EF",
+    textDisabled: "97866E",
+    background: '#1A1105',
     tint: tintColorDark,
     icon: '#9BA1A6',
     tabIconDefault: '#9BA1A6',
@@ -29,25 +28,62 @@ export const Colors = {
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+    sans: 'FredokaRegular',
+    medium: 'FredokaMedium',
+    semiBold: 'FredokaSemiBold',
   },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+  android: {
+    sans: 'FredokaRegular',
+    medium: 'FredokaMedium',
+    semiBold: 'FredokaSemiBold',
   },
   web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
+    sans: "Fredoka, system-ui, sans-serif",
+    medium: "Fredoka, system-ui, sans-serif",
+    semiBold: "Fredoka, system-ui, sans-serif",
+  },
+  default: {
+    sans: 'FredokaRegular',
+    medium: 'FredokaMedium',
+    semiBold: 'FredokaSemiBold',
   },
 });
+
+
+export const TextStyles = {
+  title1: {
+    fontFamily: Fonts?.semiBold,
+    fontSize: 32,
+    lineHeight: 38,
+  },
+
+  title2: {
+    fontFamily: Fonts?.semiBold,
+    fontSize: 28,
+    lineHeight: 34,
+  },
+
+  title3: {
+    fontFamily: Fonts?.medium,
+    fontSize: 24,
+    lineHeight: 30,
+  },
+
+  large: {
+    fontFamily: Fonts?.medium,
+    fontSize: 20,
+    lineHeight: 26,
+  },
+
+  body: {
+    fontFamily: Fonts?.sans,
+    fontSize: 18,
+    lineHeight: 24,
+  },
+
+  small: {
+    fontFamily: Fonts?.sans,
+    fontSize: 14,
+    lineHeight: 24,
+  },
+};
