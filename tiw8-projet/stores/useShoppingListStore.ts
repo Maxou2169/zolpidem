@@ -2,8 +2,6 @@ import { ShoppingItem, ShoppingListStoreWithYjs } from "@/models/shoppingItem";
 import * as Y from "yjs";
 import { create } from "zustand";
 
-// ⚠️ Pas d'import statique de y-webrtc ici
-
 const initialItems: ShoppingItem[] = [
   { id: "1", label: "Lait", checked: false },
   { id: "2", label: "Œufs", checked: false },
@@ -24,7 +22,7 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
   _observer: null,
 
   connect: (sessionName: string) => {
-    console.log("[Yjs] connect →", sessionName);
+    if (get()._ydoc !== null) return;
 
     const ydoc = new Y.Doc();
     const yItems = ydoc.getArray<ShoppingItem>("items");
@@ -34,26 +32,33 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
     const initLocal = () => {
       if (initialized) return;
       initialized = true;
-      if (yItems.length === 0) {
-        ydoc.transact(() => yItems.push(initialItems));
-      }
-      set({ items: yItems.toArray() });
+
+      setTimeout(() => {
+        // N'initialise que si seul (1 = soi-même) et liste vide
+        const isAlone = provider.awareness.getStates().size <= 1;
+        if (yItems.length === 0 && isAlone) {
+          ydoc.transact(() => yItems.push(initialItems));
+        }
+        set({ items: yItems.toArray() });
+      }, 500);
     };
 
-    // ✅ require lazy : les polyfills sont déjà appliqués à ce stade
     const { WebrtcProvider } = require("y-webrtc");
     const provider = new WebrtcProvider(sessionName, ydoc, {
-      signaling: ["wss://signaling.yjs.dev"],
+      signaling: ["ws://192.168.1.111:4444"],
+      trickle: true,
     });
 
+    // Déclenché quand Yjs a fini d'échanger son état avec les pairs
     provider.on("synced", ({ synced }: { synced: boolean }) => {
-      console.log("[Yjs] synced →", synced, "| yItems.length =", yItems.length);
+      console.log("[WebRTC] synced →", synced, "| items →", yItems.length, "| peers →", provider.awareness.getStates().size);
       if (synced) initLocal();
     });
 
-    setTimeout(initLocal, 2000);
+    setTimeout(initLocal, 3000);
 
     const observer = () => set({ items: yItems.toArray() });
+    // Observe les changements sur la liste Yjs pour mettre à jour le store
     yItems.observe(observer);
 
     set({ _ydoc: ydoc, _provider: provider, _observer: observer });

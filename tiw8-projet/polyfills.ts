@@ -11,8 +11,20 @@ if (typeof global.window === "undefined") {
   // WebRTC globals pour y-webrtc sur mobile
   if (typeof global.RTCPeerConnection === "undefined") {
     try {
-      const { RTCPeerConnection, RTCSessionDescription, RTCIceCandidate, registerGlobals } =
-        require("react-native-webrtc");
+      const { registerGlobals } = require("react-native-webrtc");
       registerGlobals();
-    } catch {}
+  
+      // Patch getStats — simple-peer passe un sélecteur non supporté par RN
+      const Original = (global as any).RTCPeerConnection;
+      (global as any).RTCPeerConnection = new Proxy(Original, {
+        construct(target, args) {
+          const pc = new target(...args);
+          const originalGetStats = pc.getStats.bind(pc);
+          pc.getStats = () => originalGetStats(); // ignore le sélecteur
+          return pc;
+        },
+      });
+    } catch (e) {
+      console.warn("[polyfills] react-native-webrtc non disponible", e);
+    }
   }
