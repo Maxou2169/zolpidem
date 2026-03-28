@@ -1,6 +1,6 @@
 import Check from "@/assets/images/check.svg";
 import { Colors, TextStyles } from "@/constants/theme";
-import React, { useState } from "react";
+import React from "react";
 import { Pressable, TextInput, View, useColorScheme } from "react-native";
 import { SquircleView } from "react-native-figma-squircle";
 

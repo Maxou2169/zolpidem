@@ -39,7 +39,6 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
         if (yItems.length === 0 && isAlone) {
           ydoc.transact(() => yItems.push(initialItems));
         }
-        set({ items: yItems.toArray() });
       }, 500);
     };
 
@@ -114,4 +113,26 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
     if (!yItems) return;
     get()._ydoc!.transact(() => yItems.delete(0, yItems.length));
   },
+
+  addItem: (label: string) => {
+    const { _ydoc } = get();
+    if (!_ydoc) return;
+    const yItems = _ydoc.getArray<ShoppingItem>("items");
+    const newItem: ShoppingItem = {
+      id: Date.now().toString(),
+      label,
+      checked: false,
+    };
+    _ydoc.transact(() => yItems.push([newItem]));
+  },
+  
+  removeItem: (id: string) => {
+    const { _ydoc } = get();
+    if (!_ydoc) return;
+    const yItems = _ydoc.getArray<ShoppingItem>("items");
+    const index = yItems.toArray().findIndex((i) => i.id === id);
+    if (index === -1) return;
+    _ydoc.transact(() => yItems.delete(index, 1));
+  },
+
 }));

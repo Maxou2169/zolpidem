@@ -14,6 +14,8 @@ export interface ShoppingListStore {
     toggleItem: (id: string) => void;
     updateLabel: (id: string, label: string) => void;
     clearList: () => void;
+    addItem: (label: string) => void;
+    removeItem: (id: string) => void;
 }
 
 export interface ShoppingListStoreWithYjs extends ShoppingListStore {
