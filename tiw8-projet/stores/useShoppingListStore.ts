@@ -1,7 +1,8 @@
 import { ShoppingItem, ShoppingListStoreWithYjs } from "@/models/shoppingItem";
-import { WebrtcProvider } from "y-webrtc";
 import * as Y from "yjs";
 import { create } from "zustand";
+
+// ⚠️ Pas d'import statique de y-webrtc ici
 
 const initialItems: ShoppingItem[] = [
   { id: "1", label: "Lait", checked: false },
@@ -39,13 +40,11 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
       set({ items: yItems.toArray() });
     };
 
-    const provider = new WebrtcProvider(
-      sessionName,
-      ydoc,
-      {
-        signaling: ["wss://signaling.yjs.dev"],
-      }
-    );
+    // ✅ require lazy : les polyfills sont déjà appliqués à ce stade
+    const { WebrtcProvider } = require("y-webrtc");
+    const provider = new WebrtcProvider(sessionName, ydoc, {
+      signaling: ["wss://signaling.yjs.dev"],
+    });
 
     provider.on("synced", ({ synced }: { synced: boolean }) => {
       console.log("[Yjs] synced →", synced, "| yItems.length =", yItems.length);
@@ -54,21 +53,18 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
 
     setTimeout(initLocal, 2000);
 
-    const observer = () => {
-      set({ items: yItems.toArray() });
-    };
+    const observer = () => set({ items: yItems.toArray() });
     yItems.observe(observer);
 
-    set({ _ydoc: ydoc, _observer: observer });
+    set({ _ydoc: ydoc, _provider: provider, _observer: observer });
   },
 
   disconnect: () => {
     const { _ydoc, _provider, _observer } = get();
     if (_ydoc && _observer) {
-      const yItems = _ydoc.getArray<ShoppingItem>("items");
-      yItems.unobserve(_observer);
+      _ydoc.getArray<ShoppingItem>("items").unobserve(_observer);
     }
-    (_provider as WebrtcProvider | null)?.destroy();
+    _provider?.destroy();
     _ydoc?.destroy();
     set({ _ydoc: null, _provider: null, _observer: null, items: [] });
   },
