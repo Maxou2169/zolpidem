@@ -41,3 +41,6 @@ app-example
 # generated native folders
 /ios
 /android
+
+# module
+modules/ble-advertiser/android/build

@@ -1,22 +1,35 @@
-import { requireNativeModule, NativeModulesProxy, EventEmitter, Subscription } from 'expo-modules-core';
+import { EventEmitter, NativeModulesProxy, requireNativeModule, Subscription } from 'expo-modules-core';
 
 const moduleName = 'BleAdvertiser';
 
-export const BleAdvertiser = requireNativeModule(moduleName);
-const emitter = new EventEmitter(BleAdvertiser ?? NativeModulesProxy.BleAdvertiser);
+let BleAdvertiserModule: any = null;
+let emitter: EventEmitter | null = null;
+
+try {
+  BleAdvertiserModule = requireNativeModule(moduleName);
+  emitter = new EventEmitter(BleAdvertiserModule ?? NativeModulesProxy.BleAdvertiser);
+} catch (e) {
+  console.warn('[BleAdvertiser] Native module not available:', e);
+}
+
+export const BleAdvertiser = BleAdvertiserModule;
 
 export function advertise(payload: number[]): Promise<void> {
-  return BleAdvertiser.advertise(payload);
+  if (!BleAdvertiserModule) return Promise.resolve();
+  return BleAdvertiserModule.advertise(payload);
 }
 
 export function startScanning(): void {
-  return BleAdvertiser.startScanning();
+  BleAdvertiserModule?.startScanning();
 }
 
 export function stopScanning(): void {
-  return BleAdvertiser.stopScanning();
+  BleAdvertiserModule?.stopScanning();
 }
 
-export function addMessageListener(listener: (event: { payload: number[] }) => void): Subscription {
+export function addMessageListener(
+  listener: (event: { payload: number[] }) => void
+): Subscription {
+  if (!emitter) return { remove: () => {} } as unknown as Subscription;
   return emitter.addListener('onBleMessageReceived', listener);
 }
