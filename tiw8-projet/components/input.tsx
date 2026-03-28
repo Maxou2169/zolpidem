@@ -1,6 +1,6 @@
 import { Colors, TextStyles } from "@/constants/theme";
 import React, { useState } from "react";
-import { StyleSheet, Text, TextInput, useColorScheme } from "react-native";
+import { Platform, StyleSheet, Text, TextInput, View, useColorScheme } from "react-native";
 import { SquircleView } from "react-native-figma-squircle";
 
 interface InputProps {
@@ -29,17 +29,16 @@ export default function CustomInput({
 
   const borderRadius = 10;
 
-  return (
-    <SquircleView
-      style={styles.container}
-      squircleParams={{
-        cornerSmoothing: 1,
-        cornerRadius: borderRadius,
-        fillColor: backgroundColor,
-        strokeWidth: 2,
-        strokeColor: textColor,
-      }}
-    >
+  const squircleParams = {
+    cornerSmoothing: 1,
+    cornerRadius: borderRadius,
+    fillColor: backgroundColor,
+    strokeWidth: 2,
+    strokeColor: textColor,
+  };
+
+  const input = (
+    <>
       {label && <Text style={TextStyles.small}>{label}</Text>}
       <TextInput
         placeholder={placeholder}
@@ -53,12 +52,33 @@ export default function CustomInput({
           setFocused(false);
           onBlur?.();
         }}
-        style={[
-          TextStyles.body,
-          styles.input, 
-        ]}
+        style={[TextStyles.body, styles.input]}
         placeholderTextColor={textDisabled}
       />
+    </>
+  );
+
+  if (Platform.OS === "web") {
+    return (
+      <View
+        style={[
+          styles.container,
+          {
+            borderRadius,
+            borderWidth: 2,
+            borderColor: textColor,
+            backgroundColor,
+          },
+        ]}
+      >
+        {input}
+      </View>
+    );
+  }
+
+  return (
+    <SquircleView style={styles.container} squircleParams={squircleParams}>
+      {input}
     </SquircleView>
   );
 }
