@@ -1,7 +1,9 @@
 import CustomButton from "@/components/button";
 import CustomInput from "@/components/input";
+import TechnoSelector from "@/components/techno-selector";
 import Title from "@/components/title";
 import { Colors } from "@/constants/theme";
+import { CollabTechno } from "@/models/shoppingItem";
 import { useSessionStore } from "@/stores/useSessionStore";
 import { useShoppingListStore } from "@/stores/useShoppingListStore";
 import { useRouter } from "expo-router";
@@ -10,6 +12,7 @@ import { useColorScheme, View } from "react-native";
 
 export default function Index() {
 
+  const [techno, setTechno] = useState<CollabTechno>("webrtc");
   const connect = useShoppingListStore((s) => s.connect);
 
   const colorScheme = useColorScheme() ?? "light";
@@ -22,7 +25,7 @@ export default function Index() {
 
   const handleEnter = () => {
     setSessionStore(session);
-    connect(session.trim());
+    connect(session.trim(), techno);
     router.push("/mylist");
   };
 
@@ -37,6 +40,7 @@ export default function Index() {
       }}
     >
       <Title text="zolpidem" />
+      <TechnoSelector value={techno} onChange={setTechno} />
       <CustomInput
         placeholder="Session name"
         value={session}

@@ -1,4 +1,4 @@
-import { ShoppingItem, ShoppingListStoreWithYjs } from "@/models/shoppingItem";
+import { CollabTechno, ShoppingItem, ShoppingListStoreWithYjs } from "@/models/shoppingItem";
 import * as Y from "yjs";
 import { create } from "zustand";
 
@@ -15,49 +15,76 @@ const initialItems: ShoppingItem[] = [
   { id: "10", label: "Café", checked: true },
 ];
 
+const connectWebSocket = (sessionName: string, ydoc: Y.Doc, initLocal: () => void) => {
+  const { WebsocketProvider } = require("y-websocket");
+  const provider = new WebsocketProvider(
+    "ws://192.168.1.111:1234",
+    sessionName,
+    ydoc,
+    { WebSocketPolyfill: WebSocket }
+  );
+  provider.on("sync", (isSynced: boolean) => {
+    if (isSynced) initLocal();
+  });
+  setTimeout(initLocal, 2000);
+  return provider;
+};
+
+const connectWebRTC = (sessionName: string, ydoc: Y.Doc, initLocal: (hasPeers: boolean) => void) => {
+  const { WebrtcProvider } = require("y-webrtc");
+  const provider = new WebrtcProvider(sessionName, ydoc, {
+    signaling: ["ws://192.168.1.111:4444"],
+    trickle: true,
+  });
+  provider.on("synced", ({ synced }: { synced: boolean }) => {
+    if (synced) initLocal(provider.awareness.getStates().size > 1);
+  });
+  setTimeout(() => initLocal(provider.awareness.getStates().size > 1), 3000);
+  return provider;
+};
+
 export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) => ({
   items: [],
   _ydoc: null,
   _provider: null,
   _observer: null,
 
-  connect: (sessionName: string) => {
+  connect: (sessionName: string, techno: CollabTechno) => {
     if (get()._ydoc !== null) return;
+
+    console.log(`[Yjs] connect → ${sessionName} (${techno})`);
 
     const ydoc = new Y.Doc();
     const yItems = ydoc.getArray<ShoppingItem>("items");
-
     let initialized = false;
 
-    const initLocal = () => {
+    // WebSocket : pas de notion de pairs, on init si liste vide
+    const initLocalWS = () => {
       if (initialized) return;
       initialized = true;
+      if (yItems.length === 0) {
+        ydoc.transact(() => yItems.push(initialItems));
+      }
+      set({ items: yItems.toArray() });
+    };
 
+    // WebRTC : on vérifie si des pairs ont envoyé des données
+    const initLocalRTC = (hasPeers: boolean) => {
+      if (initialized) return;
+      initialized = true;
       setTimeout(() => {
-        // N'initialise que si seul (1 = soi-même) et liste vide
-        const isAlone = provider.awareness.getStates().size <= 1;
+        const isAlone = !hasPeers && provider.awareness.getStates().size <= 1;
         if (yItems.length === 0 && isAlone) {
           ydoc.transact(() => yItems.push(initialItems));
         }
       }, 500);
     };
 
-    const { WebrtcProvider } = require("y-webrtc");
-    const provider = new WebrtcProvider(sessionName, ydoc, {
-      signaling: ["ws://192.168.1.111:4444"],
-      trickle: true,
-    });
-
-    // Déclenché quand Yjs a fini d'échanger son état avec les pairs
-    provider.on("synced", ({ synced }: { synced: boolean }) => {
-      console.log("[WebRTC] synced →", synced, "| items →", yItems.length, "| peers →", provider.awareness.getStates().size);
-      if (synced) initLocal();
-    });
-
-    setTimeout(initLocal, 3000);
+    const provider = techno === "websocket"
+      ? connectWebSocket(sessionName, ydoc, initLocalWS)
+      : connectWebRTC(sessionName, ydoc, initLocalRTC);
 
     const observer = () => set({ items: yItems.toArray() });
-    // Observe les changements sur la liste Yjs pour mettre à jour le store
     yItems.observe(observer);
 
     set({ _ydoc: ydoc, _provider: provider, _observer: observer });
@@ -114,19 +141,14 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
     get()._ydoc!.transact(() => yItems.delete(0, yItems.length));
   },
 
-  addItem: (label: string) => {
+  addItem: (label) => {
     const { _ydoc } = get();
     if (!_ydoc) return;
     const yItems = _ydoc.getArray<ShoppingItem>("items");
-    const newItem: ShoppingItem = {
-      id: Date.now().toString(),
-      label,
-      checked: false,
-    };
-    _ydoc.transact(() => yItems.push([newItem]));
+    _ydoc.transact(() => yItems.push([{ id: Date.now().toString(), label, checked: false }]));
   },
-  
-  removeItem: (id: string) => {
+
+  removeItem: (id) => {
     const { _ydoc } = get();
     if (!_ydoc) return;
     const yItems = _ydoc.getArray<ShoppingItem>("items");
@@ -134,5 +156,4 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
     if (index === -1) return;
     _ydoc.transact(() => yItems.delete(index, 1));
   },
-
 }));

@@ -1,6 +1,7 @@
 import { WebsocketProvider } from "y-websocket";
 import * as Y from "yjs";
 
+export type CollabTechno = "websocket" | "webrtc";
 
 export interface ShoppingItem {
     id: string;
@@ -19,7 +20,7 @@ export interface ShoppingListStore {
 }
 
 export interface ShoppingListStoreWithYjs extends ShoppingListStore {
-    connect: (sessionName: string) => void;
+    connect: (sessionName: string, techno: CollabTechno) => void;
     disconnect: () => void;
     _ydoc: Y.Doc | null;
     _provider: WebsocketProvider | null;
