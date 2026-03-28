@@ -7,6 +7,12 @@ import {
   Fredoka_600SemiBold,
 } from "@expo-google-fonts/fredoka";
 
+import {
+  registerGlobals
+} from 'react-native-webrtc';
+
+registerGlobals();
+
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
     FredokaRegular: Fredoka_400Regular,

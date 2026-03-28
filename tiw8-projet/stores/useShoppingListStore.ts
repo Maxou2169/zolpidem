@@ -1,5 +1,5 @@
 import { ShoppingItem, ShoppingListStoreWithYjs } from "@/models/shoppingItem";
-import { WebsocketProvider } from "y-websocket";
+import { WebrtcProvider } from "y-webrtc";
 import * as Y from "yjs";
 import { create } from "zustand";
 
@@ -27,9 +27,9 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
 
     const ydoc = new Y.Doc();
     const yItems = ydoc.getArray<ShoppingItem>("items");
-    
+
     let initialized = false;
-    
+
     const initLocal = () => {
       if (initialized) return;
       initialized = true;
@@ -39,21 +39,19 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
       set({ items: yItems.toArray() });
     };
 
-    const onSynch = (isSynced: boolean) => {
-      console.log("[Yjs] sync →", isSynced, "| yItems.length =", yItems.length);
-      if (isSynced) initLocal();
-    }
-
-    const provider = new WebsocketProvider(
-      "ws://192.168.1.46:1234",
+    const provider = new WebrtcProvider(
       sessionName,
       ydoc,
-      { WebSocketPolyfill: WebSocket }
+      {
+        signaling: ["wss://signaling.yjs.dev"],
+      }
     );
-    
-    provider.on("sync", onSynch);
-    
-    // Fallback si le serveur ne répond pas
+
+    provider.on("synced", ({ synced }: { synced: boolean }) => {
+      console.log("[Yjs] synced →", synced, "| yItems.length =", yItems.length);
+      if (synced) initLocal();
+    });
+
     setTimeout(initLocal, 2000);
 
     const observer = () => {
@@ -61,20 +59,19 @@ export const useShoppingListStore = create<ShoppingListStoreWithYjs>((set, get) 
     };
     yItems.observe(observer);
 
-    set({ _ydoc: ydoc, _provider: provider, _observer: observer });
+    set({ _ydoc: ydoc, _observer: observer });
   },
 
   disconnect: () => {
-    const { _ydoc, _observer } = get();
+    const { _ydoc, _provider, _observer } = get();
     if (_ydoc && _observer) {
       const yItems = _ydoc.getArray<ShoppingItem>("items");
       yItems.unobserve(_observer);
     }
+    (_provider as WebrtcProvider | null)?.destroy();
     _ydoc?.destroy();
-    set({ _ydoc: null, _provider: null, items: [] });
+    set({ _ydoc: null, _provider: null, _observer: null, items: [] });
   },
-
-  // ─── Actions (inchangées dans l'interface, réécrites avec Yjs) ────────────
 
   setItems: (items) => {
     const yItems = get()._ydoc?.getArray<ShoppingItem>("items");
