@@ -20,7 +20,7 @@ export default function MyList() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timeout = setTimeout(() => setLoading(false), 500);
+    const timeout = setTimeout(() => setLoading(false), 3500);
     return () => clearTimeout(timeout);
   }, []);
 
@@ -35,11 +35,16 @@ export default function MyList() {
   return (
     <View style={{ flex: 1, padding: 25, backgroundColor }}>
       <PageHeader title={`My List ${sessionStore?.name}`} showBack />
-      <ScrollView style={{ flex: 1 }}>
+      {loading && <ActivityIndicator size="large" color={textColor} />}
+      {!loading &&<ScrollView style={{ flex: 1 }}>
         {items.map((item: ShoppingItem) => (
           <View
             key={item.id}
-            style={{ flexDirection: "row", alignItems: "center", marginBottom: 8 }}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              marginBottom: 8,
+            }}
           >
             <CheckBox
               id={item.id}
@@ -51,7 +56,7 @@ export default function MyList() {
             <DeleteItemButton onDelete={() => removeItem(item.id)} />
           </View>
         ))}
-      </ScrollView>
+      </ScrollView>}
       <AddItemInput onAdd={addItem} />
     </View>
   );

@@ -32,13 +32,7 @@ export default function CheckBox({
   const checkSize = 16;
 
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 10,
-      }}
-    >
+    <View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 10 }}>
       <Pressable onPress={toggle}>
         <View
           style={{
@@ -108,7 +102,7 @@ export default function CheckBox({
         style={[
           TextStyles.body,
           {
-            width: "100%",
+            flex: 1,
             textDecorationLine: checked ? "line-through" : "none",
             fontSize: checkSize,
             color: textColor,

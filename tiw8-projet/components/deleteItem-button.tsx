@@ -12,7 +12,7 @@ export default function DeleteItemButton({ onDelete }: Readonly<DeleteItemButton
       style={styles.button}
       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
     >
-      <TrashSvg width={18} height={18} fill="tomato" />
+      <TrashSvg width={72} height={50} fill="tomato" />
     </TouchableOpacity>
   );
 }
