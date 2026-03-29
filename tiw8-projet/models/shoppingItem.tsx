@@ -20,6 +20,6 @@ export interface ShoppingListStoreWithYjs extends ShoppingListStore {
     connect: (sessionName: string) => void;
     disconnect: () => void;
     _ydoc: Y.Doc | null;
-    _provider: WebsocketProvider | null;
     _observer: (() => void) | null;
+    _updateHandler: ((update: Uint8Array, origin: any) => void) | null;
   }

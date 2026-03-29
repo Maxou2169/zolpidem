@@ -9,6 +9,7 @@ import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanResult
 import android.content.Context
 import android.os.ParcelUuid
+import android.util.Log
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.util.UUID
@@ -19,17 +20,23 @@ class BleAdvertiserModule : Module() {
 
   private val scanCallback = object : ScanCallback() {
     override fun onScanResult(callbackType: Int, result: ScanResult) {
+      Log.d("BleAdvertiser", "Scan result from ${result.device.address}")
       val data = result.scanRecord?.getServiceData(ParcelUuid(serviceUuid))
       if (data != null) {
         val payload = data.map { it.toInt() and 0xFF }
+        Log.d("BleAdvertiser", "Received BLE data: ${data.size} bytes")
         sendEvent("onBleMessageReceived", mapOf("payload" to payload))
       }
     }
   }
 
   private val advertiseCallback = object : AdvertiseCallback() {
-    override fun onStartSuccess(settingsInEffect: AdvertiseSettings?) {}
-    override fun onStartFailure(errorCode: Int) {}
+    override fun onStartSuccess(settingsInEffect: AdvertiseSettings?) {
+      Log.d("BleAdvertiser", "Advertising started successfully")
+    }
+    override fun onStartFailure(errorCode: Int) {
+      Log.d("BleAdvertiser", "Advertising failed with error code: $errorCode")
+    }
   }
 
   override fun definition() = ModuleDefinition {
@@ -43,6 +50,7 @@ class BleAdvertiserModule : Module() {
     }
 
     Function("startScanning") {
+      Log.d("BleAdvertiser", "Starting BLE scan")
       val scanner = bluetoothAdapter?.bluetoothLeScanner
       scanner?.startScan(scanCallback)
     }
@@ -53,6 +61,7 @@ class BleAdvertiserModule : Module() {
     }
 
     AsyncFunction("advertise") { payload: List<Int> ->
+      Log.d("BleAdvertiser", "Advertising ${payload.size} bytes")
       val advertiser = bluetoothAdapter?.bluetoothLeAdvertiser
       val bytes = payload.map { it.toByte() }.toByteArray()
 
@@ -74,7 +83,7 @@ class BleAdvertiserModule : Module() {
       advertiser?.startAdvertising(settings, data, advertiseCallback)
       
       // Stop advertising after a brief moment to just burst the packet
-      Thread.sleep(200) 
+      Thread.sleep(1000) 
       advertiser?.stopAdvertising(advertiseCallback)
     }
   }

@@ -59,12 +59,11 @@ export class CommunicationAggregator {
         // Get the TTL
         const aep : AgnosticEncryptedPayload = AgnosticPayloadSerializer.unserialize(buf);
 
-        // see for the cache 
-        const payloadHash = await AgnosticPayloadSerializer.hashEncryptedPayload(aep);
-        if (this.seenMessages.has(payloadHash))
-            return;
-
-        this.seenMessages.add(payloadHash);
+        // Skip deduplication for dev
+        // const payloadHash = await AgnosticPayloadSerializer.hashEncryptedPayload(aep);
+        // if (this.seenMessages.has(payloadHash))
+        //     return;
+        // this.seenMessages.add(payloadHash);
 
         // If TTL is more than 0 then we must resend
         if (aep.ttl > 1) {
