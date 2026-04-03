@@ -18,7 +18,7 @@ const initialItems: ShoppingItem[] = [
 const connectWebSocket = (sessionName: string, ydoc: Y.Doc, initLocal: () => void) => {
   const { WebsocketProvider } = require("y-websocket");
   const provider = new WebsocketProvider(
-    "ws://192.168.1.111:1234",
+    "wss://zolpidem-ws.coldsurikat.fr",
     sessionName,
     ydoc,
     { WebSocketPolyfill: WebSocket }
@@ -33,7 +33,7 @@ const connectWebSocket = (sessionName: string, ydoc: Y.Doc, initLocal: () => voi
 const connectWebRTC = (sessionName: string, ydoc: Y.Doc, initLocal: (hasPeers: boolean) => void) => {
   const { WebrtcProvider } = require("y-webrtc");
   const provider = new WebrtcProvider(sessionName, ydoc, {
-    signaling: ["ws://192.168.1.111:4444"],
+    signaling: ["wss://zolpidem-webrtc.coldsurikat.fr"],
     trickle: true,
   });
   provider.on("synced", ({ synced }: { synced: boolean }) => {

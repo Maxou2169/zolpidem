@@ -7,7 +7,7 @@ import { ShoppingItem } from "@/models/shoppingItem";
 import { useSessionStore } from "@/stores/useSessionStore";
 import { useShoppingListStore } from "@/stores/useShoppingListStore";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, useColorScheme, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, useColorScheme, View } from "react-native";
 
 export default function MyList() {
   const colorScheme = useColorScheme() ?? "light";
@@ -33,31 +33,41 @@ export default function MyList() {
   }
 
   return (
-    <View style={{ flex: 1, padding: 25, backgroundColor }}>
-      <PageHeader title={`My List ${sessionStore?.name}`} showBack />
-      {loading && <ActivityIndicator size="large" color={textColor} />}
-      {!loading &&<ScrollView style={{ flex: 1 }}>
-        {items.map((item: ShoppingItem) => (
-          <View
-            key={item.id}
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              marginBottom: 8,
-            }}
+    <KeyboardAvoidingView
+      style={{ flex: 1, backgroundColor }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <View style={{ flex: 1, padding: 25 }}>
+        <PageHeader title={`My List ${sessionStore?.name}`} showBack />
+        {loading && <ActivityIndicator size="large" color={textColor} />}
+        {!loading && (
+          <ScrollView
+            style={{ flex: 1 }}
+            keyboardShouldPersistTaps="handled"
           >
-            <CheckBox
-              id={item.id}
-              label={item.label}
-              checked={item.checked}
-              onValueChange={() => toggleItem(item.id)}
-              onLabelChange={(label: string) => updateLabel(item.id, label)}
-            />
-            <DeleteItemButton onDelete={() => removeItem(item.id)} />
-          </View>
-        ))}
-      </ScrollView>}
-      <AddItemInput onAdd={addItem} />
-    </View>
+            {items.map((item: ShoppingItem) => (
+              <View
+                key={item.id}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  marginBottom: 8,
+                }}
+              >
+                <CheckBox
+                  id={item.id}
+                  label={item.label}
+                  checked={item.checked}
+                  onValueChange={() => toggleItem(item.id)}
+                  onLabelChange={(label: string) => updateLabel(item.id, label)}
+                />
+                <DeleteItemButton onDelete={() => removeItem(item.id)} />
+              </View>
+            ))}
+          </ScrollView>
+        )}
+        <AddItemInput onAdd={addItem} />
+      </View>
+    </KeyboardAvoidingView>
   );
 }

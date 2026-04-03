@@ -8,7 +8,7 @@ import { useSessionStore } from "@/stores/useSessionStore";
 import { useShoppingListStore } from "@/stores/useShoppingListStore";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { useColorScheme, View } from "react-native";
+import { KeyboardAvoidingView, Platform, useColorScheme, View } from "react-native";
 
 export default function Index() {
 
@@ -30,27 +30,31 @@ export default function Index() {
   };
 
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        paddingHorizontal: 24,
-        backgroundColor: backgroundColor
-      }}
+    <KeyboardAvoidingView
+      style={{ flex: 1, backgroundColor }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      <Title text="zolpidem" />
-      <TechnoSelector value={techno} onChange={setTechno} />
-      <CustomInput
-        placeholder="Session name"
-        value={session}
-        onChange={setSession}
-      />
-      <CustomButton
-        label="Enter"
-        disabled={!session.trim()}
-        onClick={handleEnter}
-      />
-    </View>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          paddingHorizontal: 24,
+        }}
+      >
+        <Title text="zolpidem" />
+        <TechnoSelector value={techno} onChange={setTechno} />
+        <CustomInput
+          placeholder="Session name"
+          value={session}
+          onChange={setSession}
+        />
+        <CustomButton
+          label="Enter"
+          disabled={!session.trim()}
+          onClick={handleEnter}
+        />
+      </View>
+    </KeyboardAvoidingView>
   );
 }
