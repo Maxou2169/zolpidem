@@ -31,8 +31,11 @@ Notre premier objectif était de mettre en place du P2P via du Bluetooth (Low En
 - Le BLE
 - La synchro initiale sur la liste de course si on rejoint en chemin
 
-- La barre d'ajout des ingrédients qui passe au dessus du clavier lors de l'ouverture
-- Le thème sombre
+## L'utilisation de l'IA dans notre projet
+
+- Amélioration visuel de certains composants
+- Génération du polyfills.ts
+- Les tests côté BLE
 
 ## Comment lancer
 
@@ -44,12 +47,13 @@ On offre une APK précompilée (regarder dans les liens utiles) et des serveurs 
 
 - Clôner le repo
 - `npm i` depuis `tiw8-projet/`
-- Avoir le SDK Android installé sur son PC [https://developer.android.com/studio?hl=fr](https://developer.android.com/studio?hl=fr)
-- Lancer expo depuis `npm run start`
-- Lancer la compilation de l'APK via XXXX (MAXENCE C'EST ICI QUE TU ENTRES EN JEU)
+- Lancer expo depuis `npx expo start`
+- Lancer la compilation de l'APK via : `cd android` puis `./gradlew assembleRelease`
+- L'apk se trouvera dans `/android/app/build/outputs/release`
 
 ## Le scénario de test
 
+- Pour une meilleure expérience utilisateur, merci de vous mettre en thème clair (le thème sombre n'étant pas encore totalement finalisé)
 - Avoir ses deux appareils (qui peuvent être sur des réseaux différents d'après nos tests, mais le NAT reste piégeux).
 - Entrer un nom de dession qui matche pour les deux
 - Attendre que les deux appareils aient chargé la liste
