@@ -2,15 +2,16 @@
 
 Un outil collaboratif de liste de courses.
 
-Objectif initial : pouvoir manipuler un CRDT dans des environnements ou le serveur n'est pas dispo et qu'il faut faire du P2P.
+Objectif initial : pouvoir manipuler un CRDT dans des environnements ou le serveur n'est pas toujours disponible et qu'il faut faire du P2P.
 
-Notre premier objectif était de mettre en place du P2P via du Bluetooth (Low Energy) pour créer un mesh. Se référer à la présentation et au wiki pour plus d'infos sur le mesh et le système de transmission.
+Notre premier objectif était de créer un mesh avec des technologies P2P, en se concentrant d'abord sur du Bluetooth (Low Energy). Se référer à la présentation et au wiki pour plus d'infos sur le mesh et le système de transmission.
 
 ## Pourquoi on mérite une bonne note même si le BLE marche pas
 
 - On a fait un truc joli
 - On a réfléchi
 - On a pris des risques
+- On a du WebSocket si l'utilisateur a accès au server
 - On détourne quand même le WebRTC pour arriver à nos fins et faire du P2P sans serveur autre que le signaling
 - On emploie derrière un CRDT
 
