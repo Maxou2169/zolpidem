@@ -56,7 +56,7 @@ On offre une APK précompilée (regarder dans les liens utiles) et des serveurs 
 
 - Pour une meilleure expérience utilisateur, merci de vous mettre en thème clair (le thème sombre n'étant pas encore totalement finalisé)
 - Avoir ses deux appareils (qui peuvent être sur des réseaux différents d'après nos tests, mais le NAT reste piégeux).
-- Entrer un nom de dession qui matche pour les deux
+- Entrer un nom de session qui matche pour les deux
 - Attendre que les deux appareils aient chargé la liste
 - Interagir avec la liste
 - Changer de méthode de transmission en retournant en arrière sur les deux appareils
