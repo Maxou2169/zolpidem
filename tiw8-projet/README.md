@@ -65,8 +65,8 @@ On offre une APK précompilée (regarder dans les liens utiles) et des serveurs 
 
 ## Ressources utiles
 
-- Un build de l'app [https://ftp.pegeot-kaiser.fr/app-release.apk](https://ftp.pegeot-kaiser.fr/app-release.apk)
-- Notre wiki avec toutes nos informations sur la partie bas-niveau du projet [https://forge.univ-lyon1.fr/zolpidem/tiw8-projet/-/wikis/pages](https://docs.google.com/presentation/d/1ArxwJ0X4K5MxabH_kABAJqopWUpWtxs36FgAzuOjy_k/edit?usp=sharing) 
-- Les maquettes du projet [https://www.figma.com/design/GM1DYIjtmzUOr1lNbe4Tgz/zolpidem?node-id=0-1&t=g2P3vV48HTgP8Sjl-1](https://www.figma.com/design/GM1DYIjtmzUOr1lNbe4Tgz/zolpidem?node-id=0-1&t=g2P3vV48HTgP8Sjl-1)
-- Les slides de notre présentation [https://docs.google.com/presentation/d/1ArxwJ0X4K5MxabH_kABAJqopWUpWtxs36FgAzuOjy_k/edit?usp=sharing](https://docs.google.com/presentation/d/1ArxwJ0X4K5MxabH_kABAJqopWUpWtxs36FgAzuOjy_k/edit?usp=sharing)
-- Le repo du serveur (pour voir une jolie CI en composants) [https://git.chevro.fr/ethaaannn/zolpidem-server](https://git.chevro.fr/ethaaannn/zolpidem-server)
+- Un build de l'app : [app-release.apk](https://ftp.pegeot-kaiser.fr/app-release.apk)
+- Notre wiki avec toutes nos informations sur la partie bas-niveau du projet : [le Wiki](https://docs.google.com/presentation/d/1ArxwJ0X4K5MxabH_kABAJqopWUpWtxs36FgAzuOjy_k/edit?usp=sharing) 
+- Les maquettes du projet : [le Figma](https://www.figma.com/design/GM1DYIjtmzUOr1lNbe4Tgz/zolpidem?node-id=0-1&t=g2P3vV48HTgP8Sjl-1)
+- Les slides de notre présentation : [nos Slides](https://docs.google.com/presentation/d/1ArxwJ0X4K5MxabH_kABAJqopWUpWtxs36FgAzuOjy_k/edit?usp=sharing)
+- [Le repo du serveur](https://git.chevro.fr/ethaaannn/zolpidem-server) (pour voir une jolie CI en composants)
