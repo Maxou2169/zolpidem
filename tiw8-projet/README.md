@@ -26,7 +26,7 @@ Notre premier objectif était de créer un mesh avec des technologies P2P, en se
 - Une liste de course synchronisée en P2P via WebRTC
 - Une liste de course synchronisée en semi-P2P via un broadcast sur un WebSocket.
 
-### Ce qu'il n'y a pas
+## Ce qu'il n'y a pas
 
 - Le système transparent de payloads agnostiques qui font le mesh derrière (chaque techno est disponnible indépendemment)
 - Le BLE
@@ -44,7 +44,7 @@ Notre premier objectif était de créer un mesh avec des technologies P2P, en se
 
 On offre une APK précompilée (regarder dans les liens utiles) et des serveurs de signaling déjà remplis pour ce build.
 
-### Je suis une personne indépendante qui ne fait pas confiance en le build de trois clampins de la fac
+### Procédure pour générer l'apk au cas où
 
 - Clôner le repo
 - `npm i` depuis `tiw8-projet/`
