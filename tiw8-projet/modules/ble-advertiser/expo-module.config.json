@@ -1,0 +1,8 @@
+{
+  "name": "BleAdvertiser",
+  "description": "Minimal BLE advertiser for local testing",
+  "platforms": ["ios", "android"],
+  "android": {
+    "modules": ["expo.modules.bleadvertiser.BleAdvertiserModule"]
+  }
+}
