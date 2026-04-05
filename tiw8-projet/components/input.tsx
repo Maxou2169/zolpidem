@@ -1,5 +1,7 @@
+import { Colors, TextStyles } from "@/constants/theme";
 import React, { useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { Platform, StyleSheet, Text, TextInput, View, useColorScheme } from "react-native";
+import { SquircleView } from "react-native-figma-squircle";
 
 interface InputProps {
   label?: string;
@@ -17,12 +19,27 @@ export default function CustomInput({
   onChange,
   onFocus,
   onBlur,
-}: InputProps) {
+}: Readonly<InputProps>) {
+  const colorScheme = useColorScheme() ?? "light";
+  const backgroundColor = Colors[colorScheme].background;
+  const textColor = Colors[colorScheme].text;
+  const textDisabled = Colors[colorScheme].textDisabled;
+
   const [focused, setFocused] = useState(false);
 
-  return (
-    <View style={styles.container}>
-      {label && <Text style={styles.label}>{label}</Text>}
+  const borderRadius = 10;
+
+  const squircleParams = {
+    cornerSmoothing: 1,
+    cornerRadius: borderRadius,
+    fillColor: backgroundColor,
+    strokeWidth: 2,
+    strokeColor: textColor,
+  };
+
+  const input = (
+    <>
+      {label && <Text style={TextStyles.small}>{label}</Text>}
       <TextInput
         placeholder={placeholder}
         value={value}
@@ -35,13 +52,34 @@ export default function CustomInput({
           setFocused(false);
           onBlur?.();
         }}
-        style={[
-          styles.input,
-          focused && styles.inputFocused,
-        ]}
-        placeholderTextColor="#2c1a0080"
+        style={[TextStyles.body, styles.input]}
+        placeholderTextColor={textDisabled}
       />
-    </View>
+    </>
+  );
+
+  if (Platform.OS === "web") {
+    return (
+      <View
+        style={[
+          styles.container,
+          {
+            borderRadius,
+            borderWidth: 2,
+            borderColor: textColor,
+            backgroundColor,
+          },
+        ]}
+      >
+        {input}
+      </View>
+    );
+  }
+
+  return (
+    <SquircleView style={styles.container} squircleParams={squircleParams}>
+      {input}
+    </SquircleView>
   );
 }
 
@@ -51,29 +89,9 @@ const styles = StyleSheet.create({
     gap: 6,
     marginBottom: 16,
   },
-  label: {
-    fontSize: 13,
-    fontWeight: "500",
-    color: "#2c1a00",
-  },
   input: {
     width: "100%",
     height: 54,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: "#2c1a00",
-    backgroundColor: "transparent",
     paddingHorizontal: 18,
-    fontSize: 16,
-    color: "#2c1a00",
-    fontFamily: "inherit",
-  },
-  inputFocused: {
-    borderColor: "#2c1a00",
-    shadowColor: "rgba(44,26,0,0.08)",
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 1,
-    shadowRadius: 8,
-    elevation: 4,
   },
 });
