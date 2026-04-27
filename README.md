@@ -6,15 +6,6 @@ Objectif initial : pouvoir manipuler un CRDT dans des environnements ou le serve
 
 Notre premier objectif était de créer un mesh avec des technologies P2P, en se concentrant d'abord sur du Bluetooth (Low Energy). Se référer à la présentation et au wiki pour plus d'infos sur le mesh et le système de transmission.
 
-## Pourquoi on mérite une bonne note même si le BLE marche pas
-
-- On a fait un truc joli
-- On a réfléchi
-- On a pris des risques
-- On a du WebSocket si l'utilisateur a accès au server
-- On détourne quand même le WebRTC pour arriver à nos fins et faire du P2P sans serveur autre que le signaling
-- On emploie derrière un CRDT
-
 ## La stack
 
 - React Native
@@ -25,12 +16,6 @@ Notre premier objectif était de créer un mesh avec des technologies P2P, en se
 
 - Une liste de course synchronisée en P2P via WebRTC
 - Une liste de course synchronisée en semi-P2P via un broadcast sur un WebSocket.
-
-## Ce qu'il n'y a pas
-
-- Le système transparent de payloads agnostiques qui font le mesh derrière (chaque techno est disponnible indépendemment)
-- Le BLE
-- La synchro initiale sur la liste de course si on rejoint en chemin
 
 ## L'utilisation de l'IA dans notre projet
 
