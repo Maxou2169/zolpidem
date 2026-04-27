@@ -1,93 +1,72 @@
-# TIW8-Projet
+# Zolpidem
 
+Un outil collaboratif de liste de courses.
 
+Objectif initial : pouvoir manipuler un CRDT dans des environnements ou le serveur n'est pas toujours disponible et qu'il faut faire du P2P.
 
-## Getting started
+Notre premier objectif était de créer un mesh avec des technologies P2P, en se concentrant d'abord sur du Bluetooth (Low Energy). Se référer à la présentation et au wiki pour plus d'infos sur le mesh et le système de transmission.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Pourquoi on mérite une bonne note même si le BLE marche pas
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- On a fait un truc joli
+- On a réfléchi
+- On a pris des risques
+- On a du WebSocket si l'utilisateur a accès au server
+- On détourne quand même le WebRTC pour arriver à nos fins et faire du P2P sans serveur autre que le signaling
+- On emploie derrière un CRDT
 
-## Add your files
+## La stack
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- React Native
+- Express pour les serveurs de signaling
+- (Docker + Caddy) pour le déploiement des serveurs
 
-```
-cd existing_repo
-git remote add origin https://forge.univ-lyon1.fr/zolpidem/tiw8-projet.git
-git branch -M main
-git push -uf origin main
-```
+## Les features
 
-## Integrate with your tools
+- Une liste de course synchronisée en P2P via WebRTC
+- Une liste de course synchronisée en semi-P2P via un broadcast sur un WebSocket.
 
-* [Set up project integrations](https://forge.univ-lyon1.fr/zolpidem/tiw8-projet/-/settings/integrations)
+## Ce qu'il n'y a pas
 
-## Collaborate with your team
+- Le système transparent de payloads agnostiques qui font le mesh derrière (chaque techno est disponnible indépendemment)
+- Le BLE
+- La synchro initiale sur la liste de course si on rejoint en chemin
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## L'utilisation de l'IA dans notre projet
 
-## Test and Deploy
+- Amélioration visuel de certains composants
+- Génération du polyfills.ts
+- Les tests côté BLE
 
-Use the built-in continuous integration in GitLab.
+## Comment lancer
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### L'offre plug-n-play
 
-***
+On offre une APK précompilée (regarder dans les liens utiles) et des serveurs de signaling déjà remplis pour ce build.
 
-# Editing this README
+### Procédure pour générer l'apk au cas où
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- Clôner le repo
+- `npm i` depuis `tiw8-projet/`
+- Lancer expo depuis `npx expo start`
+- Lancer la compilation de l'APK via : `cd android` puis `./gradlew assembleRelease`
+- L'apk se trouvera dans `/android/app/build/outputs/release`
 
-## Suggestions for a good README
+## Le scénario de test
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- Pour une meilleure expérience utilisateur, merci de vous mettre en thème clair (le thème sombre n'étant pas encore totalement finalisé)
+- Avoir ses deux appareils (qui peuvent être sur des réseaux différents d'après nos tests, mais le NAT reste piégeux).
+- Entrer un nom de session qui matche pour les deux
+- Attendre que les deux appareils aient chargé la liste
+- Interagir avec la liste
+- Changer de méthode de transmission en retournant en arrière sur les deux appareils
+- Attendre que les deux aient chargé puis interagir
+- Se mettre sur deux sessions différentes et voir qu'il n'y a pas de collisions
 
-## Name
-Choose a self-explaining name for your project.
+## Ressources utiles
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- Un build de l'app : [app-release.apk](https://ftp.pegeot-kaiser.fr/app-release.apk)
+- Notre wiki avec toutes nos informations sur la partie bas-niveau du projet : [le Wiki](https://docs.google.com/presentation/d/1ArxwJ0X4K5MxabH_kABAJqopWUpWtxs36FgAzuOjy_k/edit?usp=sharing) 
+- Les maquettes du projet : [le Figma](https://www.figma.com/design/GM1DYIjtmzUOr1lNbe4Tgz/zolpidem?node-id=0-1&t=g2P3vV48HTgP8Sjl-1)
+- Les slides de notre présentation : [nos Slides](https://docs.google.com/presentation/d/1ArxwJ0X4K5MxabH_kABAJqopWUpWtxs36FgAzuOjy_k/edit?usp=sharing)
+- [Le repo du serveur](https://git.chevro.fr/ethaaannn/zolpidem-server) (pour voir une jolie CI en composants)
